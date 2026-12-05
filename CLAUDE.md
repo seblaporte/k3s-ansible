@@ -14,6 +14,8 @@ Explanations live in the hub documentation site, `docs/src/content/docs/` of the
 `materiel/raspberry-pi.md`, `materiel/nas.md`, and the recipes `recettes/noeud-installer.md` and
 `recettes/noeud-mettre-a-jour.md`. Keep detailed documentation there, not in this public repo, and
 never commit device identifiers (serial numbers, IQNs, disk UUIDs, MAC addresses).
+Before a change, read only the page (or recipe) that matches the task, not the whole site: the
+method is in the "Documentation" section of the hub `CLAUDE.md`.
 
 ## Layout
 
