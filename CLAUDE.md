@@ -7,6 +7,14 @@ in Postgres on the NAS). Workloads live in `seblaporte/k3s-at-home` (Flux).
 
 Fork of `k3s-io/k3s-ansible`. Default branch: `master`. CI: yamllint + ansible-lint.
 
+Claude runs from the hub repo `seblaporte/homelab` (this repo is cloned in `repos/k3s-ansible`).
+Explanations live in the hub documentation site, `docs/src/content/docs/` of the hub:
+`noeuds/demarrage-reseau.md` (network boot), `noeuds/ansible.md` (playbooks, roles, inventory),
+`noeuds/maintenance-os.md` (OS upgrades, unattended-upgrades, kured), `noeuds/datastore-postgres.md`,
+`materiel/raspberry-pi.md`, `materiel/nas.md`, and the recipes `recettes/noeud-installer.md` and
+`recettes/noeud-mettre-a-jour.md`. Keep detailed documentation there, not in this public repo, and
+never commit device identifiers (serial numbers, IQNs, disk UUIDs, MAC addresses).
+
 ## Layout
 
 - `playbook/site.yml` installs k3s, `upgrade.yml` upgrades it (`k3s_version`),
@@ -19,6 +27,7 @@ Fork of `k3s-io/k3s-ansible`. Default branch: `master`. CI: yamllint + ansible-l
 ## Rules
 
 - Run Ansible from the repo root with `-i inventory.yml`.
+- Real nodes are reached only from the user's MacBook: the Mac mini has no SSH key for them.
 - Against the real nodes, run `--check --diff` first. Applying a playbook, rebooting or
   stopping k3s on a node needs the user's explicit go-ahead in the session.
 - Never bring eth0 down on a node (`nmcli connection down`, `ifdown`…): the root
